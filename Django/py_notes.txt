@@ -24,9 +24,13 @@ set url : in project
 urls.py
 path("",include("myapp.urls"))
 
+create urls.py in myapp
 set url : in app
+from django.urls import path
 from myapp.views import *
+urlaptterns = [
 path("",index, name="index")
+]
 
 create funcion in views : 
 def index(request):
