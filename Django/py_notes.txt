@@ -61,17 +61,31 @@ appy change sin db :
 py manage.py migrate
 
 create admin user : 
-py maname.py createsuperuser
+py manage.py createsuperuser
 
 ************************************
 ORM :
 
+
+
 create model :
 ex : Student [id,name,email,age,phone]
 
+open shell :
+py manage.py shell
+
+import required package (import Models folder)
+
+from myapp.models import *
+
 add data : 
+
+Method 1:
+
 s = Student(name="",email=""...)
 s.save()
+
+Method 2:
 
 Student.objects.create(name='')
 
