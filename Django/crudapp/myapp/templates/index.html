@@ -18,38 +18,49 @@
 
                 <div class="card shadow">
                     <div class="card-header bg-primary text-white text-center">
+
+                        {%if student%}
+                        <h4>Student Update</h4>
+                        {%else%}
                         <h4>Student Registration</h4>
+                        {%endif%}
                     </div>
 
                     <div class="card-body">
                         <span class="text-success">{{msg}}</span>
                         <form action="{%url 'reg'%}" method="post">
+
                             {%csrf_token%}
+                            <input type="hidden" name="id" value="{{student.id}}">
                             <!-- Name -->
                             <div class="mb-3">
                                 <label class="form-label">Student Name</label>
                                 <input type="text" class="form-control" placeholder="Enter your name" name="uname"
-                                    required>
+                                    value="{{student.name}}" required>
                             </div>
 
                             <!-- Email -->
                             <div class="mb-3">
                                 <label class="form-label">Email Address</label>
                                 <input type="email" class="form-control" placeholder="Enter your email" name="email"
-                                    required>
+                                    value="{{student.email}}" required>
                             </div>
 
                             <!-- Age -->
                             <div class="mb-3">
                                 <label class="form-label">Age</label>
                                 <input type="number" class="form-control" placeholder="Enter your age" min="1" max="100"
-                                    name="age" required>
+                                    name="age" value="{{student.age}}" required>
                             </div>
 
                             <!-- Buttons -->
                             <div class="d-grid gap-2">
                                 <button type="submit" class="btn btn-primary">
+                                    {%if student%}
+                                    Update
+                                    {%else%}
                                     Register
+                                    {%endif%}
                                 </button>
 
                                 <button type="reset" class="btn btn-secondary">

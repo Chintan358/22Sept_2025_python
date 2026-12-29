@@ -7,13 +7,22 @@ def index(request):
 def reg(request):
     if request.method=='POST':
         data = request.POST
+        id = data.get("id")
         uname = data.get("uname")
         email = data.get("email")
         age = data.get("age")
         
-        Student.objects.create(name=uname,email=email,age=age)
+        if id :
+            st = Student.objects.get(id=id)
+            st.name = uname
+            st.email=email
+            st.age = age
+            st.save()
+            return render(request,"index.html",{"msg":"Update successful "})
+        else:
         
-        return render(request,"index.html",{"msg":"Registration successful "})
+            Student.objects.create(name=uname,email=email,age=age)
+            return render(request,"index.html",{"msg":"Registration successful "})
     
     
 def display(request):
@@ -25,3 +34,9 @@ def delete_student(request):
     student = Student.objects.get(id=id)
     student.delete()
     return redirect("display")
+
+
+def retrive(request):
+    id = request.GET.get("id")
+    student = Student.objects.get(id=id)
+    return render(request,"index.html",{"student":student})

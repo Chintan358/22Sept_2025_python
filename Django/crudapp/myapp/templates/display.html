@@ -44,7 +44,7 @@
                             <td>{{student.email}}</td>
                             <td>{{student.age}}</td>
                             <td><a href="{%url 'delete'%}?id={{student.id}}" class="btn btn-danger">Delete</a></td>
-                            <td><a href="" class="btn btn-primary">Update</a></td>
+                            <td><a href="{%url 'retrive'%}?id={{student.id}}" class="btn btn-primary">Update</a></td>
                         </tr>
                         {%endfor%}
 
