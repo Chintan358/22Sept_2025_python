@@ -17,6 +17,8 @@ def user_login(request):
             login(request,u)
             return redirect("home")
             
+    if request.user.is_authenticated:
+        return redirect("home")
     return render(request,"login.html")
 
 def user_reg(request):
